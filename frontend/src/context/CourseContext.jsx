@@ -42,9 +42,16 @@ export const CourseContextProvider = ({ children }) => {
     }
   }
 
+  // useEffect(() => {
+  //   fetchCourses();
+  //   fetchMyCourse();
+  // }, []);
   useEffect(() => {
     fetchCourses();
-    fetchMyCourse();
+
+    if (localStorage.getItem("token")) {
+      fetchMyCourse();
+    }
   }, []);
   return (
     <CourseContext.Provider

@@ -1,12 +1,23 @@
 import { createTransport } from "nodemailer";
 
 const sendMail = async (email, subject, data) => {
+  // const transport = createTransport({
+  //   host: "smtp.gmail.com",
+  //   port: 465,
+  //   auth: {
+  //     user: process.env.Gmail,
+  //     pass: process.env.Password,
+  //   },
   const transport = createTransport({
     host: "smtp.gmail.com",
     port: 465,
+    secure: true,
     auth: {
       user: process.env.Gmail,
       pass: process.env.Password,
+    },
+    tls: {
+      rejectUnauthorized: false,
     },
   });
 

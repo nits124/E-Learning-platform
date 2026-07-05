@@ -18,7 +18,7 @@ export const UserContextProvider = ({ children }) => {
         email,
         password,
       });
-
+      console.log(data); // <-- ye add karo
       toast.success(data.message);
       localStorage.setItem("token", data.token);
       setUser(data.user);
@@ -29,7 +29,12 @@ export const UserContextProvider = ({ children }) => {
     } catch (error) {
       setBtnLoading(false);
       setIsAuth(false);
-      toast.error(error.response.data.message);
+
+      console.log(error);
+      console.log(error.response?.data);
+
+      toast.error(error.response?.data?.message || error.message);
+      // toast.error(error.response.data.message);
     }
   }
 
@@ -88,8 +93,15 @@ export const UserContextProvider = ({ children }) => {
     }
   }
 
+  // useEffect(() => {
+  //   fetchUser();
+  // }, []);
   useEffect(() => {
-    fetchUser();
+    if (localStorage.getItem("token")) {
+      fetchUser();
+    } else {
+      setLoading(false);
+    }
   }, []);
   return (
     <UserContext.Provider
